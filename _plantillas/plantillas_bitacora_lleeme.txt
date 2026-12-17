@@ -1,0 +1,14 @@
+Sí, es una excelente práctica y es exactamente lo que yo haría para mantener tu proyecto prolijo y fácil de mantener.
+Tener una carpeta dedicada (por ejemplo _plantillas/ con el guion bajo adelante para que aparezca siempre primera en tu editor y se distinga de las páginas públicas) te permite abrir plantilla_bitacora.html en una pestaña al lado de bitacora.html y copiar/pegar en segundos sin arriesgarte a borrar etiquetas de cierre por accidente.
+
+Un detalle técnico importante al crear plantilla_bitacora.html
+
+Como ese archivo va a estar un nivel más adentro (dentro de plantillas/), si querés abrirlo en el navegador para previsualizar cómo se ven las tarjetas antes de pegarlas en bitacora.html, acordate de agregar ../ delante de las rutas en el archivo de plantilla:
+• En plantilla_bitacora.html (dentro de la carpeta): src="../blog/nombre_imagen.webp" y href="../index.html"
+• Cuando lo pegás en bitacora.html (en la raíz): src="blog/nombre_imagen.webp"
+
+Alternativa extra (aún más rápida si usás VS Code o Sublime Text)
+
+Si usás un editor de código moderno, además de guardar el archivo en plantillas/, podés configurar User Snippets (fragmentos de código). Con eso, simplemente escribís post-img o post-vid dentro de bitacora.html, apretás Tab y el editor te autocompleta toda la estructura automáticamente.
+Si querés, puedo armarte el archivo plantilla_bitacora.html completo (con el CSS enlazado o incluido para que lo puedas previsualizar directo desde la carpeta plantillas/), o pasarte el código JSON para configurarlo como Snippet en tu editor. Decime cuál preferís.
+
