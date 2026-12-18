@@ -170,20 +170,32 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: brightness(0.45) contrast(1.08);
+      filter: brightness(0.75) contrast(1.06);
     }
 
-    .hero-overlay {
+
+
+
+     .hero-overlay {
       position: absolute;
       inset: 0;
       z-index: 2;
       background: linear-gradient(
-        90deg,
-        rgba(8, 12, 16, 0.95) 0%,
-        rgba(8, 12, 16, 0.80) 55%,
-        rgba(8, 12, 16, 0.45) 100%
-      );
-    }
+      90deg,
+      rgba(8, 12, 16, 0.78) 0%,
+      rgba(8, 12, 16, 0.38) 52%,
+      rgba(8, 12, 16, 0.08) 100%
+  );
+}
+
+
+
+
+
+
+
+
+
 
     .hero-topbar {
       position: absolute;
@@ -242,7 +254,7 @@
     }
 
     .hero-content h1 {
-      font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+      font-size: clamp(2.2rem, 4.8vw, 2.2rem);   /**  3.4rem  ahora 2.8   Mario Molina **/
       font-weight: 800;
       color: var(--yellow);
       line-height: 1.1;
@@ -251,7 +263,7 @@
     }
 
     .hero-subtitle-main {
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.2rem);     /**   font-size: clamp(1.1rem, 2.2vw, 1.4rem); **/
       font-weight: 600;
       color: #ffffff;
       margin-bottom: 8px;
@@ -259,7 +271,7 @@
 
     .hero-subtitle-roles {
       font-family: var(--font-mono);
-      font-size: clamp(0.85rem, 1.5vw, 0.98rem);
+      font-size: clamp(0.85rem, 1.5vw, 0.85rem);        /**     font-size: clamp(0.85rem, 1.5vw, 0.98rem); **/
       color: var(--cyan);
       margin-bottom: 24px;
     }
@@ -312,19 +324,32 @@
       transform: translateY(-2px);
     }
 
-    .hero-footer-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 20px;
-      background: rgba(8, 12, 16, 0.85);
-      border-top: 1px solid var(--border);
-    }
+ .hero-footer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;   /** muestra la barra render **/
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  background: linear-gradient(
+    to top,
+    rgba(8, 12, 16, 0.72) 0%,
+    rgba(8, 12, 16, 0.25) 75%,
+    transparent 100%
+  );
+  border-top: none;
+  backdrop-filter: blur(3px);
+}
+
+
+
+
+
+
+
 
     .hero-caption {
       font-family: var(--font-mono);
@@ -1047,10 +1072,53 @@
     .lightbox-close:hover {
       color: var(--cyan);
     }
+    
+    
+    .hero-logo-circular {
+  position: absolute;
+  top: 52px; /* Queda justo debajo de .hero-topbar */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4; /* Por encima del overlay y de los slides */
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--cyan);
+  background: var(--bg-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+.hero-logo-circular img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hero-logo-circular {
+    top: 46px;
+    width: 68px;
+    height: 68px;
+  }
+  .hero-content {
+    padding-top: 8.2rem; /* Evita que el texto pise el logo en pantallas chicas */
+  }
+}
+
+
+
+
+
+    
+    
+    
   </style>
 </head>
 <body>
 
+  <!-- Menú Superior -->
   <!-- Menú Superior -->
   <nav class="menu-navegacion">
     <div class="nav-brand">&gt; PORTAL_AEC :: <span>MARIO_MOLINA</span></div>
@@ -1068,14 +1136,23 @@
     <!-- =========================================================
          HERO CON CARRUSEL (PORTAL AEC · MARIO MOLINA · 3 WEBP)
          ========================================================= -->
+
+
     <header class="hero-aec" id="inicio">
-      <div class="hero-topbar">
-        <div class="hero-status">
-          <span class="status-dot"></span>
-          <span>SISTEMA: ONLINE · ESTUDIO SCANLABB</span>
-        </div>
-        <div>[ BA · AR ] · CAD / GIS / BIM</div>
-      </div>
+     <div class="hero-topbar">
+       <div class="hero-status">
+         <span class="status-dot"></span>
+         <span>SISTEMA: ONLINE · ESTUDIO SCANLABB</span>
+       </div>
+       <div>[ BA · AR ] · CAD / GIS / BIM</div>
+     </div>
+
+     <!-- Logo circular centrado -->
+  <!--    <div class="hero-logo-circular">
+       <img src="logos/lab_digital_web.webp" alt="Logo Estudio Scanlabb - Mario Molina" />
+     </div>
+--> 
+
 
       <!-- Slides de proyectos -->
       <div class="hero-slides">
@@ -1098,13 +1175,17 @@
         <h1>Mario Molina</h1>
         <p class="hero-subtitle-main">Diseñador Civil, Tecnológico y Geomático</p>
         <p class="hero-subtitle-roles">Analista Territorial · Constructor Civil · Director de Proyectos Digitales</p>
+   
+   
         <div class="hero-actions">
-          <a href="proyectos.html" class="btn-aec-primary"> + Explorar Proyectos →</a>
-          <a href="#sobre-mi" class="btn-aec-secondary"> + Perfil Profesional</a>
+      <!--      <a href="proyectos.html" class="btn-aec-primary"> + Explorar Proyectos →</a>
+          <a href="#sobre-mi" class="btn-aec-secondary"> + Perfil Profesional</a>   -->
           <a href="#servicios" class="btn-aec-secondary"> + Ver servicios</a>
         </div>
       </div>
-
+ 
+ 
+ 
       <!-- Barra inferior de controles del carrusel -->
       <div class="hero-footer-bar">
         <div class="hero-caption" id="heroCaption">
@@ -1680,6 +1761,7 @@
   </script>
 </body>
 </html>
+
 
 
 
