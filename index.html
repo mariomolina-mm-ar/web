@@ -9,29 +9,22 @@
        SISTEMA VISUAL UNIFICADO: PORTAL AEC · ESTUDIO SCANLABB
        ========================================================= */
     :root {
-      --bg-main: #080c10;          /* Fondo oscuro profundo */
-      --bg-surface: #0d131a;       /* Paneles y tarjetas */
-      --bg-surface-alt: #121a24;   /* Sub-bloques y hover */
-      --cyan: #22d3ee;             /* Acento técnico principal */
-      --cyan-dim: #0e7490;         /* Bordes activos cian */
-      --yellow: #facc15;           /* Títulos, negritas y destacados */
-      --text-light: #cbd5e1;       /* Texto de lectura principal */
-      --text-muted: #7b8b9e;       /* Metadatos y secundarios */
-      --border: #1e293b;           /* Líneas de grilla */
-      --radius: 6px;               /* Esquinas técnicas */
+      --bg-main: #080c10;
+      --bg-surface: #0d131a;
+      --bg-surface-alt: #121a24;
+      --cyan: #22d3ee;
+      --cyan-dim: #0e7490;
+      --yellow: #facc15;
+      --text-light: #cbd5e1;
+      --text-muted: #7b8b9e;
+      --border: #1e293b;
+      --radius: 6px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background-color: var(--bg-main);
@@ -39,75 +32,47 @@
       font-family: var(--font-sans);
       line-height: 1.65;
       padding-top: 46px;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
       background-size: 40px 40px;
     }
 
-    strong, b {
-      color: var(--yellow);
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 20px 1.25rem;
-    }
-
-    section[id] {
-      scroll-margin-top: 64px;
-    }
+    strong, b { color: var(--yellow); font-weight: 700; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 20px 1.25rem; }
+    section[id] { scroll-margin-top: 64px; }
 
     /* =========================================================
        MENÚ DE NAVEGACIÓN SUPERIOR (TERMINAL BAR)
        ========================================================= */
     .menu-navegacion {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap;
       background: rgba(13, 19, 26, 0.95);
       backdrop-filter: blur(8px);
       padding: 0 24px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
+      position: fixed; top: 0; left: 0; width: 100%;
       z-index: 1000;
       border-bottom: 1px solid var(--cyan-dim);
     }
 
     .nav-brand {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--cyan); letter-spacing: 0.08em;
       padding: 10px 0;
     }
+    .nav-brand span { color: var(--yellow); }
 
-    .nav-brand span {
-      color: var(--yellow);
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; flex-wrap: wrap; }
 
     .menu-navegacion a {
-      color: var(--text-light);
-      text-decoration: none;
+      color: var(--text-light); text-decoration: none;
       padding: 11px 14px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
       transition: all 0.2s ease;
       border-bottom: 2px solid transparent;
     }
-
     .menu-navegacion a:hover {
       background: var(--bg-surface-alt);
       color: var(--yellow);
@@ -115,312 +80,193 @@
     }
 
     @media (max-width: 768px) {
-      .menu-navegacion {
-        padding: 0 10px;
-        justify-content: center;
-      }
-      .nav-brand {
-        display: none;
-      }
-      .menu-navegacion a {
-        padding: 10px 8px;
-        font-size: 0.78rem;
-      }
+      .menu-navegacion { padding: 0 10px; justify-content: center; }
+      .nav-brand { display: none; }
+      .menu-navegacion a { padding: 10px 8px; font-size: 0.78rem; }
     }
 
     /* =========================================================
-       NUEVO HERO CON CARRUSEL DE 3 IMÁGENES WEBP (PORTAL AEC)
+       LOGO SCANLABB (SVG inline · color controlado por CSS)
+       ========================================================= */
+    .logo-scanlabb {
+      display: inline-flex; align-items: center;
+      color: var(--cyan); text-decoration: none;
+    }
+    .logo-scanlabb svg { height: 22px; width: auto; display: block; }
+    .logo-scanlabb:hover { filter: drop-shadow(0 0 6px rgba(34,211,238,0.65)); }
+
+    /* =========================================================
+       HERO CON CARRUSEL (PORTAL AEC)
        ========================================================= */
     .hero-aec {
-      position: relative;
-      width: 100%;
-      min-height: 520px;
+      position: relative; width: 100%; min-height: 520px;
       background: var(--bg-surface);
       border: 1px solid var(--cyan-dim);
       border-left: 4px solid var(--cyan);
       border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 28px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(34, 211, 238, 0.08);
-      display: flex;
-      align-items: center;
+      overflow: hidden; margin-bottom: 28px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.6), 0 0 25px rgba(34,211,238,0.08);
+      display: flex; align-items: center;
     }
 
-    .hero-slides {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
+    .hero-slides { position: absolute; inset: 0; z-index: 1; }
     .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
+      position: absolute; inset: 0; opacity: 0;
       transition: opacity 0.9s ease-in-out, transform 6s ease-out;
       transform: scale(1.04);
     }
-
-    .hero-slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
+    .hero-slide.active { opacity: 1; transform: scale(1); }
     .hero-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 100%; object-fit: cover; display: block;
       filter: brightness(0.75) contrast(1.06);
     }
 
-
-
-
-     .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 2;
       background: linear-gradient(
-      90deg,
-      rgba(8, 12, 16, 0.78) 0%,
-      rgba(8, 12, 16, 0.38) 52%,
-      rgba(8, 12, 16, 0.08) 100%
-  );
-}
-
-
-
-
-
-
-
-
-
+        90deg,
+        rgba(8,12,16,0.78) 0%,
+        rgba(8,12,16,0.38) 52%,
+        rgba(8,12,16,0.08) 100%
+      );
+    }
 
     .hero-topbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 4;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center;
       padding: 10px 20px;
-      background: rgba(8, 12, 16, 0.75);
-      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--cyan);
+      background: rgba(8,12,16,0.75);
+      border-bottom: 1px solid rgba(34,211,238,0.25);
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan);
     }
 
-    .hero-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .hero-status { display: flex; align-items: center; gap: 8px; }
     .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #22c55e;
-      border-radius: 50%;
+      width: 8px; height: 8px;
+      background: #22c55e; border-radius: 50%;
       box-shadow: 0 0 8px #22c55e;
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 3;
-      padding: 4.5rem 2.5rem 3.5rem;
-      max-width: 820px;
-    }
+    /* =========================================================
+       HERO · CONTENIDO PRINCIPAL — BLOQUE PARAMÉTRICO UNIFICADO
+       Regla: 1 elemento = 1 línea. Editás SOLO el valor de esa línea.
+       Formato: [ELEMENTO] · fuente | espaciado | margen | color
+       ========================================================= */
 
+    /* [E0 · CONTENEDOR] */
+    .hero-content { position: relative; z-index: 3; padding: 4.5rem 2.5rem 3.5rem; max-width: 820px; }
+
+    /* [E1 · TAG PORTAL] */
     .hero-portal-tag {
       display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid var(--cyan-dim);
-      padding: 4px 12px;
-      border-radius: 4px;
-      margin-bottom: 14px;
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--cyan);
+      background: rgba(34,211,238,0.10); border: 1px solid var(--cyan-dim);
+      border-radius: 4px; padding: 4px 12px; margin-bottom: 14px;
     }
+    .hero-portal-tag span { color: var(--yellow); }
+    
 
-    .hero-portal-tag span {
-      color: var(--yellow);
-    }
-
+    /* [E2 · H1 "Mario Molina"] → ahora CYAN (antes amarillo) */
     .hero-content h1 {
-      font-size: clamp(2.2rem, 4.8vw, 2.2rem);   /**  3.4rem  ahora 2.8   Mario Molina **/
-      font-weight: 800;
-      color: var(--yellow);
-      line-height: 1.1;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.2rem, 4.8vw, 2.2rem);
+   /**   font-weight: 800; color: var(--cyan);   **/
+         font-weight: 800; color: var(--tial);
+      line-height: 1.1; letter-spacing: -0.01em;
+   /** margin-bottom: 12px;   **/
+      margin-bottom: 2px;
     }
 
+    /* [E3 · SUBTÍTULO PRINCIPAL] */
     .hero-subtitle-main {
-      font-size: clamp(1.1rem, 2.2vw, 1.2rem);     /**   font-size: clamp(1.1rem, 2.2vw, 1.4rem); **/
-      font-weight: 600;
-      color: #ffffff;
+      font-size: clamp(1.1rem, 2.2vw, 1.2rem);
+    /**  font-weight: 600; color: #ffffff;  --- **/
+      font-weight: 600; color: tial;
       margin-bottom: 8px;
     }
 
+    /* [E4 · ROLES] */
     .hero-subtitle-roles {
       font-family: var(--font-mono);
-      font-size: clamp(0.85rem, 1.5vw, 0.85rem);        /**     font-size: clamp(0.85rem, 1.5vw, 0.98rem); **/
-      color: var(--cyan);
-      margin-bottom: 24px;
+      font-size: clamp(0.85rem, 1.5vw, 0.85rem);
+ /**--     color: var(--cyan); margin-bottom: 24px;  --**/
+           color: var(--tial); margin-bottom: 24px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
+    /* [E5 · FILA DE ACCIONES] */
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
+    /* [E5a · BOTÓN PRIMARIO] */
     .btn-aec-primary {
-      display: inline-block;
-      padding: 12px 24px;
-      background: var(--cyan);
-      color: var(--bg-main);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border-radius: 4px;
-      border: 1px solid var(--cyan);
+      display: inline-block; padding: 12px 24px;
+      background: var(--cyan); color: var(--bg-main);
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; border-radius: 4px; border: 1px solid var(--cyan);
       transition: all 0.25s ease;
     }
-
     .btn-aec-primary:hover {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--bg-main);
-      transform: translateY(-2px);
+      background: var(--yellow); border-color: var(--yellow);
+      color: var(--bg-main); transform: translateY(-2px);
     }
 
+    /* [E5b · BOTÓN SECUNDARIO] */
     .btn-aec-secondary {
-      display: inline-block;
-      padding: 12px 24px;
-      background: rgba(13, 19, 26, 0.8);
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border-radius: 4px;
-      border: 1px solid var(--cyan-dim);
+      display: inline-block; padding: 12px 24px;
+      background: rgba(13,19,26,0.8); color: var(--cyan);
+      font-family: var(--font-mono); font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border-radius: 4px; border: 1px solid var(--cyan-dim);
       transition: all 0.25s ease;
     }
-
     .btn-aec-secondary:hover {
-      border-color: var(--yellow);
-      color: var(--yellow);
+      border-color: var(--yellow); color: var(--yellow);
       transform: translateY(-2px);
     }
 
- .hero-footer-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 4;
-  display: flex;   /** muestra la barra render **/
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 16px;
-  background: linear-gradient(
-    to top,
-    rgba(8, 12, 16, 0.72) 0%,
-    rgba(8, 12, 16, 0.25) 75%,
-    transparent 100%
-  );
-  border-top: none;
-  backdrop-filter: blur(3px);
-}
+    /* [E6 · RESPONSIVE del contenido] */
+    @media (max-width: 640px) { .hero-content { padding: 4rem 1.25rem 4.2rem; } }
 
-
-
-
-
-
-
-
-    .hero-caption {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-light);
+    /* =========================================================
+       BARRA INFERIOR DEL HERO (controles carrusel)
+       ========================================================= */
+    .hero-footer-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 16px;
+      background: linear-gradient(
+        to top,
+        rgba(8,12,16,0.72) 0%,
+        rgba(8,12,16,0.25) 75%,
+        transparent 100%
+      );
+      border-top: none; backdrop-filter: blur(3px);
     }
 
-    .hero-caption strong {
-      color: var(--cyan);
-    }
+    .hero-caption { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-light); }
+    .hero-caption strong { color: var(--cyan); }
 
-    .hero-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hero-dots {
-      display: flex;
-      gap: 6px;
-      margin-right: 8px;
-    }
-
+    .hero-controls { display: flex; align-items: center; gap: 10px; }
+    .hero-dots { display: flex; gap: 6px; margin-right: 8px; }
     .hero-dot {
-      width: 24px;
-      height: 4px;
-      background: var(--border);
-      border: none;
-      cursor: pointer;
+      width: 24px; height: 4px;
+      background: var(--border); border: none; cursor: pointer;
       transition: background 0.3s ease;
     }
-
-    .hero-dot.active {
-      background: var(--yellow);
-    }
+    .hero-dot.active { background: var(--yellow); }
 
     .hero-arrow {
-      background: var(--bg-surface-alt);
-      color: var(--cyan);
+      background: var(--bg-surface-alt); color: var(--cyan);
       border: 1px solid var(--cyan-dim);
-      width: 30px;
-      height: 30px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 30px; height: 30px; border-radius: 4px;
+      font-family: var(--font-mono); font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
       transition: all 0.2s ease;
     }
-
-    .hero-arrow:hover {
-      background: var(--cyan);
-      color: var(--bg-main);
-    }
+    .hero-arrow:hover { background: var(--cyan); color: var(--bg-main); }
 
     @media (max-width: 640px) {
-      .hero-aec {
-        min-height: 480px;
-      }
-      .hero-content {
-        padding: 4rem 1.25rem 4.2rem;
-      }
-      .hero-footer-bar {
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-start;
-      }
+      .hero-aec { min-height: 480px; }
+      .hero-footer-bar { flex-direction: column; gap: 8px; align-items: flex-start; }
     }
-
 
     /* =========================================================
        BANNER DE MARCAS / TRAYECTORIA CORPORATIVA
@@ -429,44 +275,26 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 0;
-      margin-bottom: 32px;
-      overflow: hidden;
+      padding: 14px 0; margin-bottom: 32px; overflow: hidden;
     }
-
     .linea-fija {
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--cyan);
-      padding-bottom: 8px;
-      letter-spacing: 0.06em;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      text-transform: uppercase; color: var(--cyan);
+      padding-bottom: 8px; letter-spacing: 0.06em;
     }
-
     .linea-animada-container {
-      height: 30px;
-      overflow: hidden;
-      position: relative;
-      border-top: 1px dashed var(--border);
-      padding-top: 4px;
+      height: 30px; overflow: hidden; position: relative;
+      border-top: 1px dashed var(--border); padding-top: 4px;
     }
-
     .marcas-scroll {
-      display: flex;
-      width: max-content;
+      display: flex; width: max-content;
       animation: scroll-left 22s linear infinite;
     }
-
     .marcas-grupo span {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--yellow);
-      padding: 0 22px;
+      font-family: var(--font-mono); font-size: 1rem; font-weight: 700;
+      color: var(--yellow); padding: 0 22px;
     }
-
     @keyframes scroll-left {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -482,29 +310,18 @@
       padding: clamp(1.5rem, 3vw, 2.25rem);
       margin-bottom: 32px;
     }
-
     .section-eyebrow {
       margin: 0 0 0.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cyan);
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan);
     }
-
-    .section-eyebrow::before {
-      content: "> ";
-      color: var(--yellow);
-    }
+    .section-eyebrow::before { content: "> "; color: var(--yellow); }
 
     .aec-section h2 {
       color: var(--yellow);
       font-size: clamp(1.6rem, 3vw, 2.1rem);
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px dashed var(--cyan-dim);
-      line-height: 1.2;
+      margin-bottom: 1.25rem; padding-bottom: 0.65rem;
+      border-bottom: 1px dashed var(--cyan-dim); line-height: 1.2;
     }
 
     /* =========================================================
@@ -518,45 +335,25 @@
       padding: clamp(1.25rem, 2.5vw, 1.85rem);
       margin-bottom: 1.5rem;
     }
-
     .pmm-lead {
-      margin: 0;
-      font-size: 1.02rem;
-      color: var(--text-light);
-      max-width: 78ch;
+      margin: 0; font-size: 1.02rem; color: var(--text-light); max-width: 78ch;
     }
-
     .pmm-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      list-style: none;
-      padding: 0;
-      margin: 1.25rem 0 0;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      list-style: none; padding: 0; margin: 1.25rem 0 0;
     }
-
     .pmm-tags li {
       font-family: var(--font-mono);
-      background: rgba(34, 211, 238, 0.08);
-      color: var(--cyan);
-      border: 1px solid var(--cyan-dim);
-      border-radius: 4px;
-      padding: 0.28rem 0.7rem;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: rgba(34,211,238,0.08); color: var(--cyan);
+      border: 1px solid var(--cyan-dim); border-radius: 4px;
+      padding: 0.28rem 0.7rem; font-size: 0.8rem; font-weight: 600;
     }
-
     .pmm-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: start;
+      gap: 1.5rem; align-items: start;
     }
-
-    .pmm-main {
-      display: grid;
-      gap: 1.5rem;
-    }
+    .pmm-main { display: grid; gap: 1.5rem; }
 
     .pmm-card {
       background: var(--bg-surface-alt);
@@ -564,323 +361,165 @@
       border-radius: var(--radius);
       padding: clamp(1.25rem, 2.5vw, 1.85rem);
     }
-
     .pmm-card h3 {
       margin: 0 0 1.1rem;
-      font-family: var(--font-mono);
-      font-size: 1.02rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--yellow);
-      padding-bottom: 0.65rem;
-      border-bottom: 1px dashed var(--border);
+      font-family: var(--font-mono); font-size: 1.02rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--yellow);
+      padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border);
     }
-
-    .pmm-card p {
-      margin: 0 0 0.95rem;
-      color: var(--text-light);
-    }
-
-    .pmm-card p:last-child {
-      margin-bottom: 0;
-    }
+    .pmm-card p { margin: 0 0 0.95rem; color: var(--text-light); }
+    .pmm-card p:last-child { margin-bottom: 0; }
 
     .pmm-timeline {
-      list-style: none;
-      margin: 0;
-      padding: 0 0 0 1.35rem;
+      list-style: none; margin: 0; padding: 0 0 0 1.35rem;
       border-left: 1px solid var(--cyan-dim);
-      display: grid;
-      gap: 1.4rem;
+      display: grid; gap: 1.4rem;
     }
-
-    .pmm-item {
-      position: relative;
-    }
-
+    .pmm-item { position: relative; }
     .pmm-item::before {
-      content: "";
-      position: absolute;
-      left: calc(-1.35rem - 5px);
-      top: 0.45rem;
-      width: 9px;
-      height: 9px;
+      content: ""; position: absolute;
+      left: calc(-1.35rem - 5px); top: 0.45rem;
+      width: 9px; height: 9px;
       background: var(--yellow);
-      box-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
+      box-shadow: 0 0 8px rgba(250,204,21,0.6);
     }
-
     .pmm-period {
       display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
       color: var(--cyan);
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      padding: 0.12rem 0.5rem;
-      border-radius: 3px;
+      background: rgba(34,211,238,0.08);
+      border: 1px solid rgba(34,211,238,0.25);
+      padding: 0.12rem 0.5rem; border-radius: 3px;
       margin-bottom: 0.3rem;
     }
-
     .pmm-role {
       margin: 0 0 0.35rem;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--yellow);
+      font-size: 1.02rem; font-weight: 700; color: var(--yellow);
     }
+    .pmm-item p { margin: 0; font-size: 0.94rem; color: var(--text-muted); }
 
-    .pmm-item p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    .pmm-aside {
-      position: sticky;
-      top: 64px;
-    }
-
-    .pmm-summary {
-      margin: 0;
-      display: grid;
-      gap: 1.1rem;
-    }
-
+    .pmm-aside { position: sticky; top: 64px; }
+    .pmm-summary { margin: 0; display: grid; gap: 1.1rem; }
     .pmm-summary-row dt {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cyan);
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan);
       margin-bottom: 0.25rem;
     }
-
-    .pmm-summary-row dd {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-light);
-    }
+    .pmm-summary-row dd { margin: 0; font-size: 0.94rem; color: var(--text-light); }
 
     .pmm-subblock {
-      margin-top: 1.35rem;
-      padding-top: 1.15rem;
+      margin-top: 1.35rem; padding-top: 1.15rem;
       border-top: 1px dashed var(--border);
     }
-
     .pmm-subblock h4 {
       margin: 0 0 0.8rem;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--cyan);
+      font-family: var(--font-mono); font-size: 0.88rem;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--cyan);
     }
-
     .pmm-specs {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.75rem;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 0.75rem;
     }
-
     .pmm-specs li {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--yellow);
-      border-radius: 4px;
-      padding: 0.7rem 0.85rem;
-      display: grid;
-      gap: 0.25rem;
+      border-radius: 4px; padding: 0.7rem 0.85rem;
+      display: grid; gap: 0.25rem;
     }
-
-    .pmm-specs strong {
-      font-size: 0.9rem;
-      color: var(--yellow);
-    }
-
-    .pmm-specs span {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--cyan);
-    }
+    .pmm-specs strong { font-size: 0.9rem; color: var(--yellow); }
+    .pmm-specs span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); }
 
     @media (max-width: 900px) {
-      .pmm-grid {
-        grid-template-columns: 1fr;
-      }
-      .pmm-aside {
-        position: static;
-      }
+      .pmm-grid { grid-template-columns: 1fr; }
+      .pmm-aside { position: static; }
     }
 
     /* Educación e Infografías */
     .pmm-education-section {
-      margin-top: 2.25rem;
-      padding-top: 2rem;
+      margin-top: 2.25rem; padding-top: 2rem;
       border-top: 1px dashed var(--cyan-dim);
     }
-
-    .pmm-section-head {
-      margin-bottom: 1.25rem;
-    }
-
+    .pmm-section-head { margin-bottom: 1.25rem; }
     .pmm-section-head h3 {
-      margin: 0;
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-      color: var(--yellow);
-      line-height: 1.2;
+      margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      color: var(--yellow); line-height: 1.2;
     }
-
     .pmm-banner-figure {
       margin: 0 0 1.5rem;
       background: var(--bg-surface-alt);
       border: 1px solid var(--cyan-dim);
       border-radius: var(--radius);
-      padding: 0.45rem;
-      overflow: hidden;
-      cursor: zoom-in;
+      padding: 0.45rem; overflow: hidden; cursor: zoom-in;
     }
-
-    .pmm-banner-figure--closing {
-      margin-top: 1.75rem;
-      margin-bottom: 0;
-    }
-
+    .pmm-banner-figure--closing { margin-top: 1.75rem; margin-bottom: 0; }
     .pmm-zoom-img {
-      display: block;
-      width: 100%;
-      height: auto;
+      display: block; width: 100%; height: auto;
       border-radius: calc(var(--radius) - 2px);
       transition: transform 0.35s ease;
     }
-
-    .pmm-banner-figure:hover .pmm-zoom-img {
-      transform: scale(1.01);
-    }
-
-    .pmm-edu-list {
-      display: grid;
-      gap: 1rem;
-    }
-
+    .pmm-banner-figure:hover .pmm-zoom-img { transform: scale(1.01); }
+    .pmm-edu-list { display: grid; gap: 1rem; }
     .pmm-edu-item {
       background: var(--bg-surface-alt);
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
       border-radius: var(--radius);
-      padding: 1.1rem 1.35rem;
-      transition: border-color 0.2s ease;
+      padding: 1.1rem 1.35rem; transition: border-color 0.2s ease;
     }
-
-    .pmm-edu-item:hover {
-      border-left-color: var(--yellow);
-    }
-
+    .pmm-edu-item:hover { border-left-color: var(--yellow); }
     .pmm-edu-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.3rem;
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: baseline;
+      gap: 0.5rem 1rem; margin-bottom: 0.3rem;
     }
-
     .pmm-edu-top h4 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-light);
+      margin: 0; font-size: 1rem; font-weight: 500; color: var(--text-light);
     }
-
     .pmm-edu-degree {
       margin: 0 0 0.45rem;
-      font-size: 0.95rem;
-      font-style: italic;
-      font-weight: 600;
-      color: var(--cyan);
+      font-size: 0.95rem; font-style: italic; font-weight: 600; color: var(--cyan);
     }
-
-    .pmm-edu-item p:last-child {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
+    .pmm-edu-item p:last-child { margin: 0; font-size: 0.93rem; color: var(--text-muted); }
 
     /* =========================================================
-       GALERÍA DE PROYECTOS (ESTILO TÉCNICO UNIFICADO)
+       GALERÍA DE PROYECTOS
        ========================================================= */
     .galeria-proyectos {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-      margin-top: 1.25rem;
+      gap: 24px; margin-top: 1.25rem;
     }
-
     .proyecto-item {
       background: var(--bg-surface-alt);
-      border-radius: var(--radius);
-      overflow: hidden;
+      border-radius: var(--radius); overflow: hidden;
       border: 1px solid var(--border);
       transition: transform 0.3s ease, border-color 0.3s ease;
       cursor: zoom-in;
     }
-
-    .proyecto-item:hover {
-      transform: translateY(-6px);
-      border-color: var(--cyan);
-    }
-
+    .proyecto-item:hover { transform: translateY(-6px); border-color: var(--cyan); }
     .proyecto-item img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 240px; object-fit: cover; display: block;
       transition: transform 0.4s ease;
     }
-
-    .proyecto-item:hover img {
-      transform: scale(1.03);
-    }
-
+    .proyecto-item:hover img { transform: scale(1.03); }
     .proyecto-etiqueta {
       padding: 16px;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600;
       color: var(--text-light);
       border-top: 1px solid var(--border);
     }
-
     .proyecto-etiqueta span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      margin-bottom: 4px;
+      display: block; font-size: 0.75rem; color: var(--cyan); margin-bottom: 4px;
     }
-
     .btn-ver-mas {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 12px 24px;
-
-
-      background-color: transparent;
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.9rem;
-      border-radius: 4px;
-      transition: all 0.25s ease;
+      display: inline-block; margin-top: 24px; padding: 12px 24px;
+      background-color: transparent; color: var(--cyan);
+      border: 1px solid var(--cyan); text-decoration: none;
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+      border-radius: 4px; transition: all 0.25s ease;
     }
-
-    .btn-ver-mas:hover {
-      background-color: var(--cyan);
-      color: var(--bg-main);
-    }
+    .btn-ver-mas:hover { background-color: var(--cyan); color: var(--bg-main); }
 
     /* =========================================================
        SERVICIOS (GRILLA TÉCNICA)
@@ -888,44 +527,23 @@
     .servicios {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-top: 1.25rem;
+      gap: 18px; margin-top: 1.25rem;
     }
-
     .servicio-item {
-      display: flex;
-      align-items: flex-start;
-      background: var(--bg-surface-alt);
-      padding: 20px;
+      display: flex; align-items: flex-start;
+      background: var(--bg-surface-alt); padding: 20px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
-
-    .servicio-item:hover {
-      border-left-color: var(--yellow);
-      transform: translateY(-3px);
-    }
-
-    .servicio-item .icono {
-      font-size: 1.6rem;
-      margin-right: 14px;
-      flex-shrink: 0;
-    }
-
+    .servicio-item:hover { border-left-color: var(--yellow); transform: translateY(-3px); }
+    .servicio-item .icono { font-size: 1.6rem; margin-right: 14px; flex-shrink: 0; }
     .servicio-item h3 {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      color: var(--yellow);
-      margin-bottom: 4px;
+      font-family: var(--font-mono); font-size: 1rem;
+      color: var(--yellow); margin-bottom: 4px;
     }
-
-    .servicio-item p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .servicio-item p { font-size: 0.92rem; color: var(--text-muted); margin: 0; }
 
     /* =========================================================
        CTA WHATSAPP & CONTACTO DIRECTO
@@ -934,191 +552,88 @@
       background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
       border: 1px solid var(--cyan-dim);
       border-left: 4px solid var(--yellow);
-      padding: 48px 24px;
-      border-radius: var(--radius);
-      text-align: center;
-      margin-bottom: 32px;
+      padding: 48px 24px; border-radius: var(--radius);
+      text-align: center; margin-bottom: 32px;
     }
-
     .cta-section h3 {
       font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-      color: var(--yellow);
-      margin-bottom: 10px;
+      color: var(--yellow); margin-bottom: 10px;
     }
-
     .cta-section p {
-      font-family: var(--font-mono);
-      color: var(--cyan);
-      font-size: 0.92rem;
-      margin-bottom: 24px;
+      font-family: var(--font-mono); color: var(--cyan);
+      font-size: 0.92rem; margin-bottom: 24px;
     }
-
     .whatsapp-btn {
-      background: #16a34a;
-      color: #ffffff;
-      padding: 15px 34px;
-      font-family: var(--font-mono);
-      font-size: 1.05rem;
-      border-radius: 4px;
-      border: 1px solid #22c55e;
-      font-weight: 700;
-      transition: all 0.25s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      background: #16a34a; color: #ffffff; padding: 15px 34px;
+      font-family: var(--font-mono); font-size: 1.05rem;
+      border-radius: 4px; border: 1px solid #22c55e;
+      font-weight: 700; transition: all 0.25s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
     }
-
     .whatsapp-btn:hover {
-      background: #15803d;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+      background: #15803d; transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(34,197,94,0.25);
     }
-
     .contacto-info {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
-
     .contacto-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      display: flex; align-items: flex-start; gap: 12px;
       background: var(--bg-surface-alt);
       border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius);
+      padding: 16px; border-radius: var(--radius);
     }
-
-    .contacto-item .icono {
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
+    .contacto-item .icono { font-size: 1.3rem; flex-shrink: 0; }
     .contacto-enlace {
-      color: var(--cyan);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
+      color: var(--cyan); text-decoration: none;
+      font-family: var(--font-mono); font-size: 0.9rem;
     }
-
-    .contacto-enlace:hover {
-      color: var(--yellow);
-      text-decoration: underline;
-    }
+    .contacto-enlace:hover { color: var(--yellow); text-decoration: underline; }
 
     /* =========================================================
        FOOTER TERMINAL
        ========================================================= */
     footer {
-      text-align: center;
-      padding: 24px 20px;
+      text-align: center; padding: 24px 20px;
       color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-family: var(--font-mono); font-size: 0.82rem;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-top: 2px solid var(--cyan-dim);
       border-radius: var(--radius);
     }
-
-    footer span {
-      color: var(--cyan);
-    }
+    footer span { color: var(--cyan); }
 
     /* =========================================================
        LIGHTBOX (VISOR DE IMÁGENES EN PANTALLA COMPLETA)
        ========================================================= */
     .lightbox-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 12, 16, 0.95);
+      position: fixed; inset: 0;
+      background: rgba(8,12,16,0.95);
       z-index: 10000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      visibility: hidden;
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; visibility: hidden;
       transition: opacity 0.25s ease, visibility 0.25s ease;
       padding: 20px;
     }
-
-    .lightbox-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    .lightbox-overlay.active { opacity: 1; visibility: visible; }
     .lightbox-overlay img {
-      max-width: 95%;
-      max-height: 92vh;
-      object-fit: contain;
-      border: 1px solid var(--cyan-dim);
-      border-radius: 4px;
+      max-width: 95%; max-height: 92vh; object-fit: contain;
+      border: 1px solid var(--cyan-dim); border-radius: 4px;
     }
-
     .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
+      position: absolute; top: 20px; right: 30px;
       color: var(--yellow);
-      font-family: var(--font-mono);
-      font-size: 36px;
-      cursor: pointer;
-      user-select: none;
-      line-height: 1;
+      font-family: var(--font-mono); font-size: 36px;
+      cursor: pointer; user-select: none; line-height: 1;
     }
-
-    .lightbox-close:hover {
-      color: var(--cyan);
-    }
-    
-    
-    .hero-logo-circular {
-  position: absolute;
-  top: 52px; /* Queda justo debajo de .hero-topbar */
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4; /* Por encima del overlay y de los slides */
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--cyan);
-  background: var(--bg-surface);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 16px rgba(34, 211, 238, 0.25);
-}
-
-.hero-logo-circular img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-@media (max-width: 640px) {
-  .hero-logo-circular {
-    top: 46px;
-    width: 68px;
-    height: 68px;
-  }
-  .hero-content {
-    padding-top: 8.2rem; /* Evita que el texto pise el logo en pantallas chicas */
-  }
-}
-
-
-
-
-
-    
-    
-    
+    .lightbox-close:hover { color: var(--cyan); }
   </style>
 </head>
 <body>
 
-  <!-- Menú Superior -->
   <!-- Menú Superior -->
   <nav class="menu-navegacion">
     <div class="nav-brand">&gt; PORTAL_AEC :: <span>MARIO_MOLINA</span></div>
@@ -1133,26 +648,39 @@
   </nav>
 
   <div class="container">
+
     <!-- =========================================================
-         HERO CON CARRUSEL (PORTAL AEC · MARIO MOLINA · 3 WEBP)
+         HERO CON CARRUSEL (PORTAL AEC · MARIO MOLINA)
          ========================================================= -->
-
-
     <header class="hero-aec" id="inicio">
-     <div class="hero-topbar">
-       <div class="hero-status">
-         <span class="status-dot"></span>
-         <span>SISTEMA: ONLINE · ESTUDIO SCANLABB</span>
-       </div>
-       <div>[ BA · AR ] · CAD / GIS / BIM</div>
-     </div>
 
-     <!-- Logo circular centrado -->
-  <!--    <div class="hero-logo-circular">
-       <img src="logos/lab_digital_web.webp" alt="Logo Estudio Scanlabb - Mario Molina" />
-     </div>
---> 
-
+      <div class="hero-topbar">
+        <div class="hero-status">
+          <!-- LOGO SCANLABB (SVG inline · color cyan por CSS) -->
+          <a href="#inicio" class="logo-scanlabb" aria-label="Estudio ScanLabb">
+            <svg viewBox="0 0 270 64" role="img" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round">
+                <circle cx="32" cy="10" r="6" stroke-width="3"/>
+                <circle cx="32" cy="10" r="2" fill="currentColor" stroke="none"/>
+                <path d="M32 16 L16 50" stroke-width="4.5"/>
+                <path d="M32 16 L48 50" stroke-width="4.5"/>
+                <path d="M16 50 L13 58" stroke-width="2.5"/>
+                <path d="M48 50 L51 58" stroke-width="2.5"/>
+                <path d="M13 58 Q32 70 51 58" stroke-width="3"/>
+              </g>
+              <text x="70" y="47"
+                    font-family="'Segoe UI', system-ui, sans-serif"
+                    font-size="37" font-weight="800" letter-spacing="-1.5"
+                    fill="currentColor">ScanLabb</text>
+              <rect x="70" y="55" width="196" height="2.5" rx="1.25"
+                    fill="currentColor" opacity="0.9"/>
+            </svg>
+          </a>
+          <span class="status-dot"></span>
+          <span>SISTEMA: ONLINE</span>
+        </div>
+        <div>[ BA · AR ] · CAD / GIS / BIM</div>
+      </div>
 
       <!-- Slides de proyectos -->
       <div class="hero-slides">
@@ -1173,19 +701,13 @@
       <div class="hero-content">
         <div class="hero-portal-tag">&gt; <span>PORTAL_AEC_</span> · INGENIERÍA · ARQUITECTURA · CONSTRUCCIÓN</div>
         <h1>Mario Molina</h1>
-        <p class="hero-subtitle-main">Diseñador Civil, Tecnológico y Geomático</p>
-        <p class="hero-subtitle-roles">Analista Territorial · Constructor Civil · Director de Proyectos Digitales</p>
-   
-   
-        <div class="hero-actions">
-      <!--      <a href="proyectos.html" class="btn-aec-primary"> + Explorar Proyectos →</a>
-          <a href="#sobre-mi" class="btn-aec-secondary"> + Perfil Profesional</a>   -->
+        <p class="hero-subtitle-main">Diseñador Civil, Tecnológico y Analista Territorial</p>
+         <p class="hero-subtitle-roles">Constructor Civil · Director de Proyectos Digitales</p>
+          <div class="hero-actions">
           <a href="#servicios" class="btn-aec-secondary"> + Ver servicios</a>
         </div>
       </div>
- 
- 
- 
+
       <!-- Barra inferior de controles del carrusel -->
       <div class="hero-footer-bar">
         <div class="hero-caption" id="heroCaption">
@@ -1225,21 +747,23 @@
          ========================================================= -->
     <section class="aec-section" id="sobre-mi" aria-labelledby="titulo-perfil-molina">
       <div class="pmm-header-box">
-        <p class="section-eyebrow">Perfil profesional</p>
-        <h2 id="titulo-perfil-molina">Mario Molina</h2>
-        <p class="pmm-lead">
-          Profesional argentino con más de <strong>35 años de trayectoria</strong> en los ámbitos de la ingeniería,
-          la arquitectura y la industria. A lo largo de su carrera se ha desempeñado en posiciones de
-          liderazgo técnico y gerencial —como Diseñador, Gerente de Ingeniería y Director de Proyectos
-          y Obras—.
-        </p>
-
-        <ul class="pmm-tags" aria-label="Áreas clave">
-          <li>CAD / CAE / BIM</li>
-          <li>GIS y Geomática</li>
-          <li>Desarrollo Web 2D/3D</li>
-          <li>Ingeniería y Obras</li>
-        </ul>
+        <p class="section-eyebrow">Historial biográfico</p>
+        <article class="pmm-card">
+          <h3>Perfil profesional</h3>
+          <p class="pmm-lead">
+            <strong>Mario Molina </strong>es un profesional argentino con mas de <strong>35 años de trayectoria</strong> 
+            del ámbito de la ingeniería, arquitectura e industria. A lo largo de su carrera se ha desempeñado en posiciones de
+            liderazgo técnico y gerencial —como Diseñador, Gerente de Ingeniería y Director de Proyectos
+            y Obras—.
+          </p>
+          <ul class="pmm-tags" aria-label="Áreas clave">
+           <li>Diseño 3D</li>
+            <li>CAD / CAE / BIM</li>
+            <li>GIS y Geomática</li>
+            <li>Desarrollo Web 2D/3D</li>
+            <li>Ingeniería y Tecnología</li>
+              </ul>
+        </article>
       </div>
 
       <div class="pmm-grid">
@@ -1249,8 +773,8 @@
             <p>
               En su trayectoria corporativa (1988–2002) ha desarrollado proyectos de ingeniería para
               compañías multinacionales de prestigio —como <strong>Arcor</strong> (proyecto de nueva planta en San
-              Luis), <strong>Philips, Whirlpool, Peabody y Philco</strong>—, donde fue responsable del diseño de
-              productos electrodomésticos para estas marcas tecnológicas, además de ejecutar obras
+              Luis), <strong>Philips, Whirlpool, Peabody y Philco</strong>—, donde fue parte del diseño
+              de productos electrodomésticos de marcas líderes, además de ejecutar obras
               industriales y civiles.
             </p>
             <p>
@@ -1265,10 +789,17 @@
               China y Corea del Sur, además de asesorar a inversores locales y del exterior.
             </p>
             <p>
-              Su perfil se define como diseñador civil y tecnológico, analista territorial y director
+              Actualmente, su perfil se define como diseñador civil y tecnológico, analista territorial y director
               de proyectos digitales. Su labor consiste en integrar software CAD, CAE, GIS, geomática,
               BIM y desarrollo web, que estructuran el sistema de información de ingeniería de las
               organizaciones del siglo XXI, aplicados a la ingeniería, arquitectura y construcción.
+            </p>
+             <p>
+            🚀 Presente: ScanLabb<br>
+             Dirige ScanLabb, estudio especializado en diseño, digitalización y gestión inteligente de 
+             documentación técnica (planos, mapas) mediante plataformas web de visualización 
+             2D y 3D. Asimismo, desarrolla sitios web de uso general para diversos sectores económicos, 
+             particulares e instituciones.
             </p>
           </article>
 
@@ -1278,48 +809,34 @@
               <li class="pmm-item">
                 <span class="pmm-period">2023 – Actualidad</span>
                 <h4 class="pmm-role">Director, Estudio ScanLabb</h4>
-                <p>
-                  Dirección general especializada en diseño, servicios geoespaciales, digitalización de
-                  documentación técnica y desarrollo de plataformas web de visualización 2D/3D.
-                </p>
+                <p>Dirección general especializada en diseño, servicios geoespaciales, digitalización de
+                  documentación técnica y desarrollo de plataformas web de visualización 2D/3D.</p>
               </li>
-
               <li class="pmm-item">
                 <span class="pmm-period">2010 – 2022</span>
                 <h4 class="pmm-role">Director de Proyectos y Obras</h4>
-                <p>
-                  Conducción integral de infraestructura y reconversión de activos industriales
+                <p>Conducción integral de infraestructura y reconversión de activos industriales
                   (viviendas, oficinas, naves y centros logísticos) para firmas como Daewoo, NewSan y
-                  Midas.
-                </p>
+                  Midas.</p>
               </li>
-
               <li class="pmm-item">
                 <span class="pmm-period">2002 – 2010</span>
                 <h4 class="pmm-role">Gerente de Ingeniería, Philco</h4>
-                <p>
-                  Responsable ejecutivo de equipos multidisciplinarios de Ingeniería, Producción,
-                  Calidad y Operaciones, con reporte directo a Gerencia General.
-                </p>
+                <p>Responsable ejecutivo de equipos multidisciplinarios de Ingeniería, Producción,
+                  Calidad y Operaciones, con reporte directo a Gerencia General.</p>
               </li>
-
               <li class="pmm-item">
                 <span class="pmm-period">1989 – 2002</span>
                 <h4 class="pmm-role">Diseñador y Proyectista Senior</h4>
-                <p>
-                  Desarrollo de proyectos industriales, civiles y tecnológicos para multinacionales
-                  líderes como Arcor, Philips, Whirlpool, Peabody y Philco.
-                </p>
+                <p>Desarrollo de proyectos industriales, civiles y tecnológicos para multinacionales
+                  líderes como Arcor, Philips, Whirlpool, Peabody y Philco.</p>
               </li>
-
               <li class="pmm-item">
                 <span class="pmm-period">1980 – 1986</span>
                 <h4 class="pmm-role">Inicios</h4>
-                <p>
-                  Dibujante e ilustrador arquitectónico en CABA (Estudio Iribarne y Asociados) y en 25
+                <p>Dibujante e ilustrador arquitectónico en CABA (Estudio Iribarne y Asociados) y en 25
                   de Mayo, PBA (Estudio del Arq. Jorge Luis Vázquez), adquiriendo rigor técnico antes
-                  de completar sus estudios superiores.
-                </p>
+                  de completar sus estudios superiores.</p>
               </li>
             </ol>
           </article>
@@ -1328,31 +845,22 @@
         <aside class="pmm-aside" aria-label="Resumen del perfil">
           <div class="pmm-card">
             <h3>Resumen del perfil</h3>
-
             <dl class="pmm-summary">
               <div class="pmm-summary-row">
                 <dt>Rol principal</dt>
-                <dd>
-                  Diseñador civil, tecnológico y analista geoespacial territorial; integra tecnologías
-                  CAD/CAE/BIM, GIS, geomática y desarrollo web.
-                </dd>
+                <dd>Diseñador civil, tecnológico y analista geoespacial territorial; integra tecnologías
+                  CAD/CAE/BIM, GIS, geomática y desarrollo web.</dd>
               </div>
-
               <div class="pmm-summary-row">
                 <dt>Perfil académico</dt>
-                <dd>
-                  Posee el título de Constructor Civil, emitido por el Ministerio de Educación y
+                <dd>Posee el título de Constructor Civil, emitido por el Ministerio de Educación y
                   Justicia de la Nación en 1986. Lo habilita para el ejercicio independiente y la firma
-                  de proyectos de diseño civil y dirección de obras de infraestructura.
-                </dd>
+                  de proyectos de diseño civil y dirección de obras de infraestructura.</dd>
               </div>
-
               <div class="pmm-summary-row">
                 <dt>Trayectoria</dt>
-                <dd>
-                  Más de tres décadas de experiencia profesional en el diseño y la ejecución de
-                  infraestructuras, viviendas, oficinas, naves industriales y depósitos logísticos.
-                </dd>
+                <dd>Más de tres décadas de experiencia profesional en el diseño y la ejecución de
+                  infraestructuras, viviendas, oficinas, naves industriales y depósitos logísticos.</dd>
               </div>
             </dl>
 
@@ -1385,12 +893,8 @@
         </div>
 
         <figure class="pmm-banner-figure">
-          <img
-            src="img/infografia_formacion.webp"
-            alt="Infografía Formación Académica de Mario Molina"
-            class="pmm-zoom-img zoomable"
-            loading="lazy"
-          />
+          <img src="img/infografia_formacion.webp" alt="Infografía Formación Académica de Mario Molina"
+               class="pmm-zoom-img zoomable" loading="lazy" />
         </figure>
 
         <div class="pmm-edu-list">
@@ -1400,10 +904,8 @@
               <span class="pmm-period">2007</span>
             </div>
             <p class="pmm-edu-degree">Termofísica y Tecnologías de Enfriamiento</p>
-            <p>
-              Programa orientado a gerentes de ingeniería de empresas de equipamiento térmico y
-              electrodomésticos en América Latina. Director de POLO-UFSC: Prof. Dr. Ing. Claudio Melo.
-            </p>
+            <p>Programa orientado a gerentes de ingeniería de empresas de equipamiento térmico y
+              electrodomésticos en América Latina. Director de POLO-UFSC: Prof. Dr. Ing. Claudio Melo.</p>
           </article>
 
           <article class="pmm-edu-item">
@@ -1412,10 +914,8 @@
               <span class="pmm-period">2004</span>
             </div>
             <p class="pmm-edu-degree">Sistemas de Información Geográfica (SIG) y Geomática</p>
-            <p>
-              Procesamiento de datos geoespaciales, teledetección y análisis espacial aplicado a la
-              gestión del territorio.
-            </p>
+            <p>Procesamiento de datos geoespaciales, teledetección y análisis espacial aplicado a la
+              gestión del territorio.</p>
           </article>
 
           <article class="pmm-edu-item">
@@ -1423,15 +923,9 @@
               <h4>🏛️ <strong>Instituto New Horizons</strong> — Buenos Aires, CABA</h4>
               <span class="pmm-period">1999</span>
             </div>
-            <p class="pmm-edu-degree">
-              Analista Programador · Máster en Programación · Certificación (CI) de Ingeniero de Sistemas MCSE
-            </p>
-            <p>
-              Competencias en desarrollo de software, bases de datos e infraestructura IT.
-            </p>
+            <p class="pmm-edu-degree">Analista Programador · Máster en Programación · Certificación (CI) de Ingeniero de Sistemas MCSE</p>
+            <p>Competencias en desarrollo de software, bases de datos e infraestructura IT.</p>
           </article>
-
-
 
           <article class="pmm-edu-item">
             <div class="pmm-edu-top">
@@ -1439,11 +933,9 @@
               <span class="pmm-period">1986</span>
             </div>
             <p class="pmm-edu-degree">Constructor Civil (Título de validez nacional)</p>
-            <p>
-              Habilitado para el ejercicio independiente: puede diseñar, calcular, dirigir y
+            <p>Habilitado para el ejercicio independiente: puede diseñar, calcular, dirigir y
               administrar obras edilicias y civiles, realizar peritajes, tasaciones y brindar
-              asesoramiento sobre tecnologías y sistemas constructivos.
-            </p>
+              asesoramiento sobre tecnologías y sistemas constructivos.</p>
           </article>
 
           <article class="pmm-edu-item">
@@ -1451,41 +943,24 @@
               <h4>🏛️ <strong>Escuela Nacional de Educación Técnica (ENET)</strong> — 25 de Mayo, BA</h4>
               <span class="pmm-period">1981</span>
             </div>
-            <p class="pmm-edu-degree">
-                 Dibujante Técnico — Especialidades: Civil, Mecánico e Industrial
-            </p>
-            <p>
-              Nexo técnico entre ingeniería y fabricación. Crea planos de infraestructura, topografía,
+            <p class="pmm-edu-degree">Dibujante Técnico — Especialidades: Civil, Mecánico e Industrial</p>
+            <p>Nexo técnico entre ingeniería y fabricación. Crea planos de infraestructura, topografía,
               redes de servicios y otros rubros industriales, incluyendo la gestión documental de los
-              sistemas de información de la oficina, planta o empresa.
-            </p>
+              sistemas de información de la oficina, planta o empresa.</p>
           </article>
         </div>
 
-        
-
-     <!-- =========================================================
-         SECCIÓN: CRONOLOGIA PROFESIONAL
-         ========================================================= -->
+        <!-- Cronología Profesional -->
         <section class="aec-section" id="cronologia">
-          <p class="section-eyebrow">Infografía historica de Mario Molina </p>
-        <h2>Cronología profesional</h2>
-
-
-
-        <figure class="pmm-banner-figure pmm-banner-figure--closing">
-          <img
-            src="img/experiencia_apaisada.webp"
-            alt="Infografía Cronología Profesional de Mario Molina"
-            class="pmm-zoom-img zoomable"
-            loading="lazy"
-          />
-        </figure>
+          <p class="section-eyebrow">Infografía historica de Mario Molina</p>
+          <h2>Cronología profesional</h2>
+          <figure class="pmm-banner-figure pmm-banner-figure--closing">
+            <img src="img/experiencia_apaisada.webp" alt="Infografía Cronología Profesional de Mario Molina"
+                 class="pmm-zoom-img zoomable" loading="lazy" />
+          </figure>
+        </section>
       </div>
     </section>
-
-
-
 
     <!-- =========================================================
          SECCIÓN: PROYECTOS
@@ -1514,17 +989,15 @@
             <span>PROYECTO_03 // RESIDENCIAL</span>
             🏛️ Proyecto Casa Ayacucho, San Isidro (BA)
           </div>
-        </div>        
+        </div>
       </div>
-      
       <a href="proyectos.html" class="btn-ver-mas">+ Ver más proyectos →</a>
     </section>
 
-
-
-  <!-- =========================================================
+    <!-- =========================================================
          SECCIÓN: SERVICIOS
          ========================================================= -->
+
     <section class="aec-section" id="servicios">
       <p class="section-eyebrow">Soluciones integrales AEC y Digitales</p>
       <h2>Servicios</h2>
@@ -1554,13 +1027,13 @@
           <div class="icono">🏗️</div>
           <div>
             <h3>Diseño y Construcción</h3>
-            <p>Proyectos arquitectónicos y estructurales, dirección de obras y regularizaciones</p>
+            <p>Proyectos arquitectónicos y estructurales, planos municipales, regularizaciones, dirección de obras</p>
           </div>
         </div>
         <div class="servicio-item">
           <div class="icono">📏</div>
           <div>
-            <h3>Topografía y Agrimensura</h3>
+            <h3>Topografía y Geomática</h3>
             <p>Planos topográficos, relevamientos de terrenos y análisis geoespacial</p>
           </div>
         </div>
@@ -1574,10 +1047,6 @@
       </div>
     </section>
 
-
-
-
-
     <!-- =========================================================
          CTA WHATSAPP DIRECTO
          ========================================================= -->
@@ -1588,8 +1057,6 @@
         💬 Iniciar Chat por WhatsApp
       </a>
     </div>
-
-
 
     <!-- =========================================================
          SECCIÓN: CONTACTO
@@ -1605,7 +1072,6 @@
             <a href="https://wa.me/5492345446330" target="_blank" rel="noopener noreferrer" class="contacto-enlace">+54 9 2345 44-6330</a>
           </div>
         </div>
-
         <div class="contacto-item">
           <span class="icono">🌐</span>
           <div>
@@ -1613,7 +1079,6 @@
             <a href="https://mariomolinacc.github.io" target="_blank" rel="noopener noreferrer" class="contacto-enlace">mariomolinacc.github.io</a>
           </div>
         </div>
-
         <div class="contacto-item">
           <span class="icono">🌐</span>
           <div>
@@ -1621,11 +1086,6 @@
             <a href="https://scanlabb.github.io" target="_blank" rel="noopener noreferrer" class="contacto-enlace">scanlabb.github.io</a>
           </div>
         </div>
-
-
-
-
-
         <div class="contacto-item">
           <span class="icono">🔗</span>
           <div>
@@ -1633,7 +1093,6 @@
             <a href="https://bio.site/mmolina" target="_blank" rel="noopener noreferrer" class="contacto-enlace">bio.site/mmolina</a>
           </div>
         </div>
-
         <div class="contacto-item">
           <span class="icono">📍</span>
           <div>
@@ -1677,14 +1136,8 @@
       function showSlide(index) {
         if (index >= slides.length) index = 0;
         if (index < 0) index = slides.length - 1;
-
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('active', i === index);
-        });
-
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('active', i === index);
-        });
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
 
         const rawCaption = slides[index].getAttribute('data-caption') || '';
         const parts = rawCaption.split('::');
@@ -1693,41 +1146,25 @@
         } else {
           captionEl.textContent = rawCaption;
         }
-
         currentIndex = index;
       }
 
-      function nextSlide() {
-        showSlide(currentIndex + 1);
-      }
-
-      function prevSlide() {
-        showSlide(currentIndex - 1);
-      }
+      function nextSlide() { showSlide(currentIndex + 1); }
+      function prevSlide() { showSlide(currentIndex - 1); }
 
       function resetAutoPlay() {
         clearInterval(autoPlayTimer);
         autoPlayTimer = setInterval(nextSlide, 6000);
       }
 
-      nextBtn.addEventListener('click', () => {
-        nextSlide();
-        resetAutoPlay();
-      });
-
-      prevBtn.addEventListener('click', () => {
-        prevSlide();
-        resetAutoPlay();
-      });
-
+      nextBtn.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
+      prevBtn.addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
       dots.forEach(dot => {
         dot.addEventListener('click', () => {
           const idx = parseInt(dot.getAttribute('data-index'), 10);
-          showSlide(idx);
-          resetAutoPlay();
+          showSlide(idx); resetAutoPlay();
         });
       });
-
       resetAutoPlay();
 
       // 2. Lightbox para ampliar infografías y proyectos
@@ -1744,25 +1181,13 @@
         });
       });
 
-      function closeLightbox() {
-        lightbox.classList.remove('active');
-      }
-
+      function closeLightbox() { lightbox.classList.remove('active'); }
       lightboxClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-          closeLightbox();
-        }
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
       });
     });
   </script>
 </body>
 </html>
-
-
-
-
-
