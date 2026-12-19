@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mario Molina - Diseñador y Constructor Civil | Portal AEC · Planos · Proyectos · </title>
+  <title>Mario Molina - Diseñador y Constructor Civil | Portal AEC · Planos · Proyectos</title>
   <style>
     /* =========================================================
        SISTEMA VISUAL UNIFICADO: PORTAL AEC · ESTUDIO SCANLABB
@@ -149,8 +149,6 @@
 
     /* =========================================================
        HERO · CONTENIDO PRINCIPAL — BLOQUE PARAMÉTRICO UNIFICADO
-       Regla: 1 elemento = 1 línea. Editás SOLO el valor de esa línea.
-       Formato: [ELEMENTO] · fuente | espaciado | margen | color
        ========================================================= */
 
     /* [E0 · CONTENEDOR] */
@@ -167,30 +165,36 @@
     .hero-portal-tag span { color: var(--yellow); }
     
 
-    /* [E2 · H1 "Mario Molina"] → ahora CYAN (antes amarillo) */
-    .hero-content h1 {
-      font-size: clamp(2.2rem, 4.8vw, 2.2rem);
-   /**   font-weight: 800; color: var(--cyan);   **/
-         font-weight: 800; color: var(--tial);
-      line-height: 1.1; letter-spacing: -0.01em;
-   /** margin-bottom: 12px;   **/
+
+
+    /* [E2 · H1 "Mario Molina"] */
+      .hero-content h1 {
+      font-size: clamp(2.2rem, 4.8vw, 2.3rem);  /* ← 2.2rem, 4.8vw, 3.2rem */
+      line-height: 1.1; 
+      font-weight: 800; 
+      color: #ffffff;   /* ← Cambiado de cyan a blanco */
+      line-height: 1.1; 
+      letter-spacing: -0.01em;
       margin-bottom: 2px;
     }
+
+
 
     /* [E3 · SUBTÍTULO PRINCIPAL] */
     .hero-subtitle-main {
       font-size: clamp(1.1rem, 2.2vw, 1.2rem);
-    /**  font-weight: 600; color: #ffffff;  --- **/
-      font-weight: 600; color: tial;
+      font-weight: 600; 
+      color: #ffffff; 
       margin-bottom: 8px;
     }
 
     /* [E4 · ROLES] */
     .hero-subtitle-roles {
       font-family: var(--font-mono);
-      font-size: clamp(0.85rem, 1.5vw, 0.85rem);
- /**--     color: var(--cyan); margin-bottom: 24px;  --**/
-           color: var(--tial); margin-bottom: 24px;
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      /* CAMBIA EL COLOR AQUÍ DIRECTAMENTE (ej: #facc15, white #ffffff, #22d3ee, #00ff00) */
+      color: #ffffff; 
+      margin-bottom: 24px;
     }
 
     /* [E5 · FILA DE ACCIONES] */
@@ -701,9 +705,9 @@
       <div class="hero-content">
         <div class="hero-portal-tag">&gt; <span>PORTAL_AEC_</span> · INGENIERÍA · ARQUITECTURA · CONSTRUCCIÓN</div>
         <h1>Mario Molina</h1>
-        <p class="hero-subtitle-main">Diseñador Civil, Tecnológico y Analista Territorial</p>
-         <p class="hero-subtitle-roles">Constructor Civil · Director de Proyectos Digitales</p>
-          <div class="hero-actions">
+        <p class="hero-subtitle-main">Diseñador Civil, Tecnológico y Analista Geoespacial</p>
+        <p class="hero-subtitle-roles">Constructor Civil · Director de Proyectos Digitales</p>
+        <div class="hero-actions">
           <a href="#servicios" class="btn-aec-secondary"> + Ver servicios</a>
         </div>
       </div>
@@ -762,7 +766,7 @@
             <li>GIS y Geomática</li>
             <li>Desarrollo Web 2D/3D</li>
             <li>Ingeniería y Tecnología</li>
-              </ul>
+          </ul>
         </article>
       </div>
 
@@ -997,7 +1001,6 @@
     <!-- =========================================================
          SECCIÓN: SERVICIOS
          ========================================================= -->
-
     <section class="aec-section" id="servicios">
       <p class="section-eyebrow">Soluciones integrales AEC y Digitales</p>
       <h2>Servicios</h2>
@@ -1120,7 +1123,7 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CARRUSEL HERO + LIGHTBOX ZOOM
+       JAVASCRIPT: CARRUSEL HERO + LIGHTBOX ZOOM + SCROLL FIJO
        ========================================================= -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -1186,6 +1189,24 @@
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+      });
+
+      // 3. CORRECCIÓN ROBUSTA DE NAVEGACIÓN A #SERVICIOS
+      document.querySelectorAll('a[href="#servicios"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector('#servicios');
+          if (target) {
+            const headerOffset = 70;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
       });
     });
   </script>
